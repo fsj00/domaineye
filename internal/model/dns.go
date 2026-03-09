@@ -31,15 +31,6 @@ type DNSHealthLog struct {
 }
 
 // TableName 指定表名
-type DNSHealthLog struct {
-	ID             uint      `gorm:"primaryKey" json:"id"`
-	DNSServerID    uint      `gorm:"not null;index" json:"dns_server_id"`
-	Status         string    `gorm:"type:varchar(20);not null" json:"status"`
-	ResponseTimeMs int       `json:"response_time_ms"`
-	ErrorMessage   string    `gorm:"type:text" json:"error_message"`
-	CheckedAt      time.Time `gorm:"not null;index" json:"checked_at"`
-}
-
 func (DNSHealthLog) TableName() string {
 	return "dns_health_logs"
 }
