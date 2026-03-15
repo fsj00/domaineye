@@ -10,12 +10,6 @@ import (
 	"github.com/hibiken/asynq"
 )
 
-// 任务类型常量
-const (
-	TaskTypeDNSHealthCheck = "dns:health_check"
-	TaskTypeResolveDomain  = "dns:resolve_domain"
-)
-
 // HealthCheckPayload 健康检测任务负载
 type HealthCheckPayload struct {
 	ServerID uint `json:"server_id"`

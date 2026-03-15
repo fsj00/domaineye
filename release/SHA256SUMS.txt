@@ -1,0 +1,5 @@
+aa74b3f701dddede8254a84d152646437b09626d02a3a16eba9b4f3686109707  domaineye-1.0.0-darwin-amd64.tar.gz
+70aae67c069e0b7d23122b315bdb2f0a136adb797c91e70615f5feeef5eb5714  domaineye-1.0.0-darwin-arm64.tar.gz
+e3739a3829646b9406f62d359df4575ec8dae54dceeb90d9cbcc2872784cf265  domaineye-1.0.0-linux-amd64.tar.gz
+e3d042452b827243d5b96b5476d4f2dac92a71ac588f83f3a52fbe49ebd9a79d  domaineye-1.0.0-linux-arm64.tar.gz
+dd829824fed4a203f72fec11d36bcbc3c58b18919d5965b0768270579240a391  domaineye-1.0.0-windows-amd64.zip

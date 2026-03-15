@@ -3,7 +3,6 @@ package handler
 import (
 	"net/http"
 	"strconv"
-	"time"
 
 	"github.com/fsj00/domaineye/internal/service"
 	"github.com/gin-gonic/gin"

@@ -5,15 +5,28 @@ import (
 	"encoding/json"
 	"time"
 
+	"github.com/fsj00/domaineye/internal/constant"
 	"github.com/fsj00/domaineye/internal/model"
-	"github.com/fsj00/domaineye/internal/repository"
 	"github.com/fsj00/domaineye/pkg/dnsutil"
 	"github.com/hibiken/asynq"
 )
 
+// DNSServerRepositoryInterface DNS服务器仓库接口
+type DNSServerRepositoryInterface interface {
+	Create(ctx context.Context, server *model.DNSServer) error
+	GetByID(ctx context.Context, id uint) (*model.DNSServer, error)
+	List(ctx context.Context, enabled *bool, page, pageSize int) ([]model.DNSServer, int64, error)
+	GetAllEnabled(ctx context.Context) ([]model.DNSServer, error)
+	Update(ctx context.Context, server *model.DNSServer) error
+	Delete(ctx context.Context, id uint) error
+	UpdateStatus(ctx context.Context, id uint, status string, responseTimeMs int) error
+	CreateHealthLog(ctx context.Context, log *model.DNSHealthLog) error
+	GetHealthLogs(ctx context.Context, serverID uint, startTime, endTime *time.Time, page, pageSize int) ([]model.DNSHealthLog, int64, error)
+}
+
 // DNSServerService DNS服务器服务
 type DNSServerService struct {
-	repo     *repository.DNSServerRepository
+	repo     DNSServerRepositoryInterface
 	resolver *dnsutil.Resolver
 	client   *asynq.Client
 }
@@ -26,7 +39,7 @@ type DNSServerFilter struct {
 }
 
 // NewDNSServerService 创建服务
-func NewDNSServerService(repo *repository.DNSServerRepository, resolver *dnsutil.Resolver, client *asynq.Client) *DNSServerService {
+func NewDNSServerService(repo DNSServerRepositoryInterface, resolver *dnsutil.Resolver, client *asynq.Client) *DNSServerService {
 	return &DNSServerService{
 		repo:     repo,
 		resolver: resolver,
@@ -77,7 +90,7 @@ func (s *DNSServerService) TriggerHealthCheck(ctx context.Context, serverID uint
 	payload := HealthCheckPayload{ServerID: serverID}
 	data, _ := json.Marshal(payload)
 	
-	task := asynq.NewTask(TaskTypeDNSHealthCheck, data)
+	task := asynq.NewTask(constant.TaskTypeDNSHealthCheck, data)
 	_, err := s.client.Enqueue(task)
 	return err
 }

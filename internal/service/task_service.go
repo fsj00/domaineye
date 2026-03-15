@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/fsj00/domaineye/internal/constant"
 	"github.com/fsj00/domaineye/internal/model"
 	"github.com/fsj00/domaineye/internal/repository"
 	"github.com/fsj00/domaineye/pkg/dnsutil"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
-	"github.com/miekg/dns"
 )
 
 // TaskService 任务服务
@@ -94,7 +94,7 @@ func (s *TaskService) EnqueueResolveTask(ctx context.Context, taskID string) err
 	payload := ResolveTaskPayload{TaskID: taskID}
 	data, _ := json.Marshal(payload)
 
-	task := asynq.NewTask(TaskTypeResolveDomain, data)
+	task := asynq.NewTask(constant.TaskTypeResolveDomain, data)
 	_, err := s.client.Enqueue(task)
 	return err
 }

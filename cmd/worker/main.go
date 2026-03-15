@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"log"
 	"os"
@@ -9,6 +8,7 @@ import (
 	"syscall"
 
 	"github.com/fsj00/domaineye/internal/config"
+	"github.com/fsj00/domaineye/internal/constant"
 	"github.com/fsj00/domaineye/internal/model"
 	"github.com/fsj00/domaineye/internal/repository"
 	"github.com/fsj00/domaineye/internal/service"
@@ -84,8 +84,8 @@ func main() {
 
 	// 注册处理器
 	mux := asynq.NewServeMux()
-	mux.HandleFunc(worker.TaskTypeDNSHealthCheck, healthWorker.ProcessHealthCheckTask)
-	mux.HandleFunc(worker.TaskTypeResolveDomain, resolveWorker.ProcessResolveTask)
+	mux.HandleFunc(constant.TaskTypeDNSHealthCheck, healthWorker.ProcessHealthCheckTask)
+	mux.HandleFunc(constant.TaskTypeResolveDomain, resolveWorker.ProcessResolveTask)
 
 	// 启动Worker
 	fmt.Printf("Worker started with concurrency: %d\n", cfg.Worker.Concurrency)
@@ -106,12 +106,7 @@ func main() {
 	fmt.Println("\nShutting down worker...")
 
 	// 优雅关闭
-	ctx, cancel := context.WithTimeout(context.Background(), cfg.DNS.Timeout)
-	defer cancel()
-
-	if err := srv.Shutdown(ctx); err != nil {
-		log.Printf("Server forced to shutdown: %v", err)
-	}
+	srv.Shutdown()
 
 	fmt.Println("Worker exited")
 }
